@@ -1,5 +1,12 @@
 # Environment variables
 
+This covers **local dev** values. For production (https://app.gbicloud.in),
+see [production.md](production.md) and
+[../../biz_app-frontend/deploy/README.md](../../biz_app-frontend/deploy/README.md)
+— the actual production values live in
+`biz_app-frontend/deploy/secrets.sh` (gitignored) and the server's
+`backend/.env`, not here.
+
 ## Frontend — `biz_app-frontend/.env.local`
 
 | Variable | Example | Purpose |
@@ -26,9 +33,17 @@
 
 ## Deployment checklist
 
-- [ ] Rotate `JWT_SECRET` to a long random value (not the dev default)
-- [ ] Set `NODE_ENV=production`
-- [ ] Point `FRONTEND_URL` at the deployed frontend origin (CORS)
-- [ ] Point frontend's `VITE_API_URL` at the deployed backend origin
-- [ ] Use a managed/production PostgreSQL instance, not local dev DB
-- [ ] Change `SUPER_ADMIN_PASSWORD` from the default
+All done for the current production deploy — see
+[production.md](production.md) for how. Kept here as the checklist to
+re-verify against for any future redeploy or new environment:
+
+- [x] Rotate `JWT_SECRET` to a long random value (not the dev default) —
+      generated per-server on first deploy, never regenerated on redeploy
+- [x] Set `NODE_ENV=production`
+- [x] Point `FRONTEND_URL` at the deployed frontend origin (CORS) —
+      `https://app.gbicloud.in`
+- [x] Point frontend's `VITE_API_URL` at the deployed backend origin —
+      `https://app.gbicloud.in` (same origin, proxied via nginx `/api`)
+- [x] Use a dedicated production PostgreSQL database, not local dev DB —
+      `bizflow_db` / `bizflow_db_user`, not shared with any other project
+- [x] Change `SUPER_ADMIN_PASSWORD` from the default
